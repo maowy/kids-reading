@@ -834,7 +834,8 @@
     .card-foot { font-size: 13px; }
     .read-badge { right: 10px; top: 10px; font-size: 12px; padding: 3px 8px; }
     .story-hero { align-items: flex-start; padding: 22px 20px 24px; }
-    .story-hero-emoji { font-size: 62px; margin-top: 2px; }
+    .story-hero h1 { font-size: clamp(27px, 7.4vw, 34px); }
+    .story-hero-emoji { font-size: 52px; margin-top: 2px; }
     .story-hook { font-size: 15.5px; }
     .para { line-height: 1.9; }
     .extra-card { padding: 18px 18px 20px; }
@@ -850,6 +851,7 @@
   }
   @media (max-width: 400px) {
     .brand-name { display: none; }
+    .nav-pill { padding: 0 11px; font-size: 15px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -867,6 +869,7 @@
       <button class="nav-pill" id="fontBtn" type="button" aria-label="调整故事字号" title="调整字号">Aa</button>
       <button class="nav-pill" id="tipBtn" type="button">家长</button>
       <a class="nav-pill" id="archiveLink" href="archive.html">往期</a>
+      <a class="nav-pill" id="printLink" href="print/2026-12-21.html">打印</a>
     </nav>
   </header>
 
@@ -1187,7 +1190,7 @@
         '</div>',
         '<div class="hero-art" aria-hidden="true"><div class="orbit"><div class="orbit-core">📖</div>' + dots + '</div></div>',
         '</section>',
-        '<div class="shelf-head"><h2>本周七个故事</h2><p>每天一篇，点开就能读，也能听</p></div>',
+        '<div class="shelf-head"><h2>本周七个故事</h2><p>每天一篇 · 可读可听可打印</p></div>',
         '<div class="story-grid">' + cards + '</div>',
         '<blockquote class="home-quote"><strong>给家长：</strong>' + esc(ISSUE.parent_note) + '</blockquote>',
         '<footer class="site-foot">小狐狸故事屋 · 每周七个新故事<br>故事为原创，语音为 AI 合成，打开就能读、能听。</footer>',

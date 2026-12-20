@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2ead9">
+<title>第 1 周 · 一起去发现 · 打印版｜小狐狸故事屋</title>
+<style>
+  :root {
+    --ink: #202923;
+    --soft: #5f6d65;
+    --faint: #89938c;
+    --gold: #b7791f;
+    --gold-soft: #f4e3bf;
+    --teal: #27564f;
+    --paper: #fffdf8;
+    --line: #d9d0bd;
+    --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    background: #efe6d5;
+    line-height: 1.7;
+  }
+  .print-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    width: min(210mm, calc(100% - 28px));
+    margin: 0 auto;
+    padding: 18px 0 10px;
+  }
+  .backlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid rgba(32, 41, 35, .12);
+    border-radius: 999px;
+    background: rgba(255, 253, 248, .78);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 1px solid rgba(32, 41, 35, .16);
+    border-radius: 999px;
+    background: rgba(255, 253, 248, .9);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn.primary {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: #fffdf8;
+  }
+  .btn:active { transform: translateY(1px); }
+  .print-hint {
+    width: min(210mm, calc(100% - 28px));
+    margin: 0 auto 18px;
+    color: var(--soft);
+    font-size: 13px;
+    text-align: center;
+  }
+  .sheet {
+    width: min(210mm, calc(100% - 28px));
+    margin: 0 auto;
+    padding: 0 0 44px;
+  }
+  .story {
+    position: relative;
+    width: 100%;
+    margin: 0 auto 24px;
+    padding: 15mm 16mm 12mm;
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: 0 18px 40px -28px rgba(55, 40, 16, .42);
+  }
+  .story-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--line);
+    color: var(--faint);
+    font-size: 11.5pt;
+    line-height: 1.4;
+  }
+  .series { letter-spacing: .04em; }
+  .count { flex: 0 0 auto; white-space: nowrap; }
+  .story-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 11px;
+  }
+  .story-head > div { min-width: 0; }
+  .meta {
+    margin: 0 0 5px;
+    color: var(--gold);
+    font-size: 11pt;
+    font-weight: 700;
+    letter-spacing: .06em;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 27pt;
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: .02em;
+  }
+  .hook {
+    margin: 5px 0 0;
+    color: var(--soft);
+    font-size: 12.5pt;
+    line-height: 1.6;
+  }
+  .emoji {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 22px;
+    background: var(--gold-soft);
+    font-size: 35px;
+    line-height: 1;
+  }
+  .story-body {
+    margin-top: 14px;
+    color: #1e2722;
+    font-size: 14pt;
+    line-height: 1.8;
+    text-align: justify;
+    text-justify: inter-ideograph;
+  }
+  .story-body p {
+    margin: 0 0 .62em;
+    text-indent: 2em;
+  }
+  .story-body p:last-child { margin-bottom: 0; }
+  .extras {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 13px;
+  }
+  .box {
+    padding: 10px 12px 11px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fcf7eb;
+    font-size: 10.8pt;
+    line-height: 1.6;
+  }
+  .box.activity { background: #f2f7f4; border-color: #cddcd3; }
+  .box.questions { background: #fbf7ee; }
+  .box h2 {
+    margin: 0 0 3px;
+    color: var(--teal);
+    font-family: var(--font-serif);
+    font-size: 11.5pt;
+    line-height: 1.4;
+    letter-spacing: .05em;
+  }
+  .box p { margin: 0; }
+  .questions ol {
+    margin: 4px 0 0;
+    padding-left: 1.45em;
+  }
+  .questions li { margin: 0 0 2px; }
+  .questions li:last-child { margin-bottom: 0; }
+  .story-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    color: var(--soft);
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .story-foot .stars { letter-spacing: .18em; color: var(--gold); }
+  .date-line { white-space: nowrap; }
+
+  @media (max-width: 600px) {
+    .print-toolbar { align-items: stretch; padding-top: 12px; }
+    .backlink { align-self: flex-start; }
+    .toolbar-actions { width: 100%; }
+    .toolbar-actions .btn { flex: 1 1 140px; }
+    .story { padding: 24px 19px 20px; border-radius: 14px; }
+    .story-top { font-size: 11px; }
+    .story-head { gap: 12px; padding-top: 12px; }
+    .meta { font-size: 12px; }
+    h1 { font-size: 27px; }
+    .hook { font-size: 14px; }
+    .emoji { width: 48px; height: 48px; border-radius: 16px; font-size: 27px; }
+    .story-body { margin-top: 14px; font-size: 17.5px; line-height: 1.9; }
+    .extras { grid-template-columns: 1fr; gap: 10px; }
+    .box { font-size: 14px; }
+    .box h2 { font-size: 14px; }
+    .story-foot { font-size: 12px; flex-wrap: wrap; gap: 4px 12px; }
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 13mm 15mm;
+  }
+
+  @media print {
+    html, body { background: #fff; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .no-print { display: none !important; }
+    .sheet { width: auto; max-width: none; margin: 0; padding: 0; }
+    .story {
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      background: #fff;
+      box-shadow: none;
+      break-after: page;
+      page-break-after: always;
+    }
+    .story:last-child { break-after: auto; page-break-after: auto; }
+    .story-head, .extras, .questions, .story-foot { break-inside: avoid; }
+    .story-body p { orphans: 2; widows: 2; }
+    .story-body { font-size: 13.2pt; line-height: 1.74; }
+    h1 { font-size: 24pt; }
+    .emoji { width: 56px; height: 56px; border-radius: 18px; font-size: 31px; }
+    .box { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="print-toolbar no-print">
+  <a class="backlink" href="../">← 回故事屋</a>
+  <div class="toolbar-actions">
+    <a class="btn" href="2026-12-21.pdf" download>下载 PDF</a>
+    <button class="btn primary" id="printBtn" type="button">打印 / 存为 PDF</button>
+  </div>
+</header>
+<p class="print-hint no-print">A4 纵向 · 一个故事一页 · 点「打印 / 存为 PDF」后，可在 iPad 或电脑上保存或直接打印</p>
+<main class="sheet">
+<article class="story"><div class="story-top"><span class="series">小狐狸故事屋 · 第 1 周《一起去发现》</span><span class="count">第 1 篇 / 7</span></div><header class="story-head"><div><p class="meta">周一 · 12月21日 · 历史 · 古代 · 中国</p><h1>驼铃叮当，去远方</h1><p class="hook">一只第一次出远门的小骆驼，走上了一条很长很长的路。</p></div><span class="emoji" aria-hidden="true">🐫</span></header><div class="story-body"><p>两千多年前的西汉，长安城的城门才刚刚打开，一支驼队就出发了。小骆驼阿吉走在队伍中间，背上驮着两卷亮闪闪的丝绸。</p><p>“我们要去哪儿？”阿吉问。</p><p>“去西域。”领队的老骆驼说，“要走过长长的沙漠，翻过高高的山。”</p><p>阿吉有点害怕。沙漠一眼望不到边，风一吹，沙子像金色的浪。它低着头，一步一步往前走。老骆驼说：“别怕，每走一步，远方就近一步。”</p><p>走了很多天，他们来到一片绿洲。这里有清清的泉水，还有一群从没见过的孩子。一个叫小沙的男孩捧着甜甜的葡萄干跑过来，递给阿吉一把。阿吉把水囊轻轻推到小沙面前。两个人不会说同一种话，却都笑了起来。</p><p>回家的路上，商队的行囊里多了葡萄藤、核桃和石榴。阿吉也带回了一个新发现：原来远方并不可怕。远方的人也会笑，也会把好吃的分给朋友。</p><p>后来，人们把这条连接东方和西方的路叫作“丝绸之路”。路很长，驼铃很小，可它们把一个个远方，连成了大家共同的世界。</p></div><div class="extras"><section class="box fact"><h2>小小发现</h2><p>汉武帝派张骞出使西域，后来人们把连接中国与中亚、西亚和欧洲的贸易与文化交流路网叫作“丝绸之路”。丝绸、葡萄、核桃、石榴等，都曾沿着这条路旅行。骆驼能长途穿越沙漠，被称为“沙漠之舟”。</p></section><section class="box activity"><h2>一起玩</h2><p>找一找家里的葡萄干、核桃或石榴，请孩子当小骆驼，把它们从桌子这头运到那头，路上互相说一句“你好”。</p></section><section class="box questions"><h2>聊一聊</h2><ol><li>阿吉一开始有点害怕，后来它发现了什么？</li><li>如果你是小沙，收到阿吉递来的水，你会对他说什么？</li></ol></section></div><footer class="story-foot"><span>读完啦，涂一颗星 <span class="stars">☆</span></span><span class="date-line">日期：____ 月 ____ 日</span></footer></article><article class="story"><div class="story-top"><span class="series">小狐狸故事屋 · 第 1 周《一起去发现》</span><span class="count">第 2 篇 / 7</span></div><header class="story-head"><div><p class="meta">周二 · 12月22日 · 人文 · 现代 · 印度</p><h1>娜娜的彩色手掌</h1><p class="hook">春天的胡里节，彩粉飞呀飞，把不开心也一起吹走。</p></div><span class="emoji" aria-hidden="true">🎨</span></header><div class="story-body"><p>印度的春天来得很早。三月的一个早晨，娜娜刚推开院门，一团粉红色的粉末就“噗”地落在她的头发上。抬头一看，邻居家的哥哥正举着木碗笑呢。</p><p>“今天是胡里节！”他喊。</p><p>街上可热闹了。有人拿小水枪，有人端着小碗，黄的、绿的、紫的彩粉在空中飞舞。妈妈在娜娜的手心画了一个圆，说：“先给奶奶抹一点，再说一句‘节日快乐’。”奶奶笑得眼睛弯弯，把一小撮红色轻轻点在娜娜的额头上。</p><p>娜娜本来有点舍不得弄脏新裙子，可她看见平时不太说话的邻居叔叔也笑得像个孩子，忍不住也抓起一把蓝色。她追着小伙伴跑过巷口，彩色的脚印一路开成了花。跑累了，大家就停下来吃甜甜的小圆饼，互相说：“对不起，也祝你快乐。”</p><p>傍晚，娜娜回家照镜子，自己变成了一只小花猫。妈妈没有生气，只端来温水，一边帮她洗脸一边说：“胡里节不只让人变彩色，还让人把不开心的事放一放，重新做朋友。”</p><p>娜娜看着镜子里的自己，笑嘻嘻地说：“明天，我还要对叔叔说早上好。”</p></div><div class="extras"><section class="box fact"><h2>小小发现</h2><p>胡里节也叫“霍利节”，是印度、尼泊尔等地庆祝春天到来的节日。人们互相洒彩粉、吃甜食、和朋友和好。春天，是新的开始。</p></section><section class="box activity"><h2>一起玩</h2><p>用彩纸剪两个圆，涂上你喜欢的颜色，送给一位家人，说一句“祝你春天快乐”。</p></section><section class="box questions"><h2>聊一聊</h2><ol><li>娜娜的新裙子被弄脏了，她为什么后来还是笑了？</li><li>如果你和好朋友闹了别扭，可以怎样重新做朋友？</li></ol></section></div><footer class="story-foot"><span>读完啦，涂一颗星 <span class="stars">☆</span></span><span class="date-line">日期：____ 月 ____ 日</span></footer></article><article class="story"><div class="story-top"><span class="series">小狐狸故事屋 · 第 1 周《一起去发现》</span><span class="count">第 3 篇 / 7</span></div><header class="story-head"><div><p class="meta">周三 · 12月23日 · 地理 · 现代 · 中国</p><h1>小牦牛的白云牧场</h1><p class="hook">住在地球屋顶上是什么感觉？小牦牛朵朵来告诉你。</p></div><span class="emoji" aria-hidden="true">🏔️</span></header><div class="story-body"><p>在世界最高的高原上，有一片像绿毯子一样的草场。小牦牛朵朵就住在这里。这里的空气有点稀薄，太阳一出来，亮得人睁不开眼；可只要下过雨，天上就会挂起一道特别近的彩虹。</p><p>朵朵身上的毛又长又厚，像穿了一件棕色的棉袄。它最喜欢跟着阿妈去放牧。走着走着，朵朵发现一件怪事：山下的云，怎么跑到自己脚边来了？</p><p>阿妈笑着说：“因为我们站得很高呀。这里叫青藏高原，人们叫它‘世界屋脊’——就像地球屋顶一样高。”</p><p>朵朵低头看，云朵真的从脚边慢慢飘过。它高兴地“哞”了一声。远处，一群黑颈鹤飞过湖边，湖水蓝得像天空掉下来的一块。阿妈告诉它：“这里的草长得慢，我们要慢慢走，让草儿歇一歇。”</p><p>傍晚，朵朵回到帐篷边。阿妈把茶叶、酥油和热水放进桶里，打出一碗香香的酥油茶。朵朵不再觉得这里太高、太冷，因为它知道：住在离云最近的地方，就要学会轻轻走路，好好照顾这片草地。</p></div><div class="extras"><section class="box fact"><h2>小小发现</h2><p>青藏高原是世界上最高的高原，被称为“世界屋脊”。那里的空气比较稀薄，太阳光很强，生活着牦牛、藏羚羊和黑颈鹤等动物。</p></section><section class="box activity"><h2>一起玩</h2><p>用枕头或书叠一座“小山”，把小玩具放在最高处，再从旁边蹲下来看一看：从“山顶”看房间，东西是不是变小了？</p></section><section class="box questions"><h2>聊一聊</h2><ol><li>云朵为什么会跑到朵朵的脚边？</li><li>阿妈说“让草儿歇一歇”，你觉得这是为什么？</li></ol></section></div><footer class="story-foot"><span>读完啦，涂一颗星 <span class="stars">☆</span></span><span class="date-line">日期：____ 月 ____ 日</span></footer></article><article class="story"><div class="story-top"><span class="series">小狐狸故事屋 · 第 1 周《一起去发现》</span><span class="count">第 4 篇 / 7</span></div><header class="story-head"><div><p class="meta">周四 · 12月24日 · 数学 · 想象 · 花园</p><h1>蝴蝶裁缝的对称翅膀</h1><p class="hook">左边和右边一模一样，这里藏着一个好玩的数学秘密。</p></div><span class="emoji" aria-hidden="true">🦋</span></header><div class="story-body"><p>花园里要开舞会了。小蝴蝶斑斑想给自己做一对最漂亮的新翅膀，可它拿着剪刀比来比去，怎么也剪不好：左边大，右边小；左边一朵花，右边却只有半朵。</p><p>“别急，”蜘蛛奶奶从网上垂下来，晃了晃八条腿，“你把纸对折，再剪剪看。”斑斑把一张花纸对折，沿着中间的折线剪了半个爱心。打开一看——哇！左边和右边一模一样，合在一起正好是一颗完整的心。</p><p>斑斑明白了：沿着一条线对折，两边能完全重合，这就叫“对称”。它又剪了两片一样大的花瓣、一样长的飘带，还特意在中间画了一条线：“这就是我的对称轴！”</p><p>舞会开始了。斑斑扇着新翅膀，在花丛中转了一圈。它发现，自己的翅膀本来就是对称的；而花园里，还有很多对称的朋友——蜻蜓的翅膀、小瓢虫的甲壳、打开的书本，连大门上那两扇窗户，也是对称的。</p><p>月亮出来了，斑斑落在叶子上，把剩下的花纸轻轻压在枕头下。明天，它还想剪一条对称的围巾，送给蜘蛛奶奶。</p></div><div class="extras"><section class="box fact"><h2>小小发现</h2><p>把一个图形沿着一条直线对折，两边能完全重合，它就是轴对称图形，这条直线叫对称轴。蝴蝶和蜻蜓的翅膀、很多树叶和建筑，都藏着对称。</p></section><section class="box activity"><h2>一起玩</h2><p>对折一张纸，沿折线剪半个爱心或半片叶子，打开看看。再一起找找屋里对称的东西：门、窗、勺子、书本……</p></section><section class="box questions"><h2>聊一聊</h2><ol><li>斑斑一开始为什么剪不好？后来它用了什么办法？</li><li>在我们的家里，你能找到哪三样“左右一样”的东西？</li></ol></section></div><footer class="story-foot"><span>读完啦，涂一颗星 <span class="stars">☆</span></span><span class="date-line">日期：____ 月 ____ 日</span></footer></article><article class="story"><div class="story-top"><span class="series">小狐狸故事屋 · 第 1 周《一起去发现》</span><span class="count">第 5 篇 / 7</span></div><header class="story-head"><div><p class="meta">周五 · 12月25日 · 文学 · 古代 · 中国</p><h1>李白的月光</h1><p class="hook">一千多年前的夜晚，一位诗人看见月光，想起了家。</p></div><span class="emoji" aria-hidden="true">🌙</span></header><div class="story-body"><p>一千多年前的一个夜晚，唐代诗人李白住在一间临江的小旅店里。那时候，他已经离开故乡很久了。</p><p>夜里很安静，江水在窗外轻轻流着。李白睡不着，走到窗前。忽然，他看见地上白花花的一片。他愣了一下：是地上落了一层霜吗？再仔细一看，原来是月光。月光像水一样，轻轻地铺满了床前。</p><p>李白抬起头。天上的月亮圆圆的，亮亮的。他又低下头，忽然想起小时候，家里的窗子也见过这样的月亮。想起妈妈做的饭菜，想起院子里那棵树，想起和小伙伴在月下追逐的笑声。</p><p>他忍不住轻声念起来：床前明月光，疑是地上霜。举头望明月，低头思故乡。</p><p>这二十个字，后来成了一首很有名的诗，叫《静夜思》。很多人离开家的时候，都会想起它。月亮还是那个月亮，可它照着一个想念家的孩子，也照着远方等着孩子的家。</p></div><div class="extras"><section class="box fact"><h2>小小发现</h2><p>李白是唐代大诗人，被称为“诗仙”。《静夜思》写的是夜晚看到月光，想念故乡。全诗是：床前明月光，疑是地上霜。举头望明月，低头思故乡。</p></section><section class="box activity"><h2>一起玩</h2><p>今晚看看窗外有没有月亮，和孩子一起读一遍《静夜思》。不用背诵，读出声音、读出自己的味道就好。</p></section><section class="box questions"><h2>聊一聊</h2><ol><li>李白把地上的月光看成了什么？</li><li>月亮让你想起谁？想起家里的哪个地方？</li></ol></section></div><footer class="story-foot"><span>读完啦，涂一颗星 <span class="stars">☆</span></span><span class="date-line">日期：____ 月 ____ 日</span></footer></article><article class="story"><div class="story-top"><span class="series">小狐狸故事屋 · 第 1 周《一起去发现》</span><span class="count">第 6 篇 / 7</span></div><header class="story-head"><div><p class="meta">周六 · 12月26日 · 科学 · 自然 · 世界</p><h1>小种子去旅行</h1><p class="hook">种子没有脚，怎么去远方？它们有自己的“顺风车”。</p></div><span class="emoji" aria-hidden="true">🌱</span></header><div class="story-body"><p>秋天到了，蒲公英妈妈给每个孩子都准备了一把白色的小伞。最小的一颗种子叫绒绒，风一来，它就打着转儿飞了起来：“再见，妈妈！我要去旅行啦！”</p><p>绒绒飞过草地，遇见一颗长着“小翅膀”的种子。那是枫树的种子，它从树上跳下来，像小竹蜻蜓一样旋转着，慢慢落到地上。</p><p>“你们都有自己的‘交通工具’呀！”绒绒喊。</p><p>“对呀！”枫树种子说，“风带我们飞。”</p><p>它们飞到一片灌木丛，看见两颗浑身带钩的小种子挂在狐狸的尾巴上。“我们请狐狸帮忙！”它们笑着说，“等它走到远处，我们再下来。”</p><p>后来，绒绒飘到了海边。一个大大的椰子“扑通”从树上掉进海里，顺着海浪漂走了。椰子说：“我没有翅膀，可是我会游泳！”</p><p>风停了，绒绒轻轻落在一小片泥土里。它有点舍不得旅行，可也知道，自己该在这里住下来了。第二年春天，春雨把它叫醒，它顶出两片嫩绿的小叶子。一只小蚂蚁爬过来问：“你是谁呀？”</p><p>绒绒骄傲地说：“我是一颗种子。我坐过风的小伞，去看过很远很远的地方。现在，我要在这里，长成一朵新的蒲公英。”</p></div><div class="extras"><section class="box fact"><h2>小小发现</h2><p>蒲公英靠风传播种子；枫树的种子会像小直升机一样旋转着落下；苍耳等种子会挂在动物身上；椰子可以在海上漂流。不同的种子，有不同的旅行方式。</p></section><section class="box activity"><h2>一起玩</h2><p>散步时找一颗蒲公英或带翅的小果实，吹一吹、转一转。回家用一张小纸折个“旋转小种子”，从高处放下，看它怎样落地。</p></section><section class="box questions"><h2>聊一聊</h2><ol><li>故事里，种子们用了哪些“交通工具”去旅行？</li><li>如果你是一颗种子，你想坐哪一种“顺风车”？</li></ol></section></div><footer class="story-foot"><span>读完啦，涂一颗星 <span class="stars">☆</span></span><span class="date-line">日期：____ 月 ____ 日</span></footer></article><article class="story"><div class="story-top"><span class="series">小狐狸故事屋 · 第 1 周《一起去发现》</span><span class="count">第 7 篇 / 7</span></div><header class="story-head"><div><p class="meta">周日 · 12月27日 · 艺术 · 近代 · 法国</p><h1>莫奈花园里的小青蛙</h1><p class="hook">同一片池塘，为什么每天都有不一样的颜色？</p></div><span class="emoji" aria-hidden="true">🪷</span></header><div class="story-body"><p>很久以前，法国有个画家叫莫奈。他最爱的地方，是自己的花园。花园里有一座小桥，桥下是一池睡莲。</p><p>池塘里住着一只小青蛙，名叫绿绿。每天天不亮，绿绿就蹲在荷叶上“呱呱”叫。它发现，这位画家爷爷很奇怪：天刚亮时，他搬着画布来；中午太阳最亮时，他又来了；傍晚，他还要来。</p><p>“你为什么总画同一个池塘呀？”绿绿忍不住问。</p><p>莫奈笑着说：“你看，现在的睡莲是粉色的，水是金色的。可等一会儿，太阳躲进云里，它们就变成紫色的了。我想把每一种光都留下来。”</p><p>绿绿歪着头看了好久。真的呀！早晨的水面像一块淡蓝色玻璃；中午的睡莲亮得发光；傍晚，桥的影子变长了，池塘像被谁悄悄撒了一层橘子味的糖。</p><p>后来，莫奈老了，眼睛看东西越来越模糊。可他还是坐在池塘边，一笔一笔地画。绿绿也不再急着叫他，只是安安静静地陪着，看光在水面上走来走去。</p><p>很多年过去了，莫奈画的睡莲挂在世界各地的博物馆里。人们站在画前，好像还能听见一声轻轻的“呱呱”。那是绿绿在说：你看见了吗？同一片池塘，每一天都有不一样的美。</p></div><div class="extras"><section class="box fact"><h2>小小发现</h2><p>克劳德·莫奈是法国画家，印象派的代表人物之一。他晚年住在吉维尼的花园里，画了很多幅睡莲，记录不同时间、不同光线下的颜色变化。</p></section><section class="box activity"><h2>一起玩</h2><p>选一样窗前的东西（杯子、花、玩具），早上看一次、傍晚再看一次，说说颜色有什么不一样，再用彩笔画下来。</p></section><section class="box questions"><h2>聊一聊</h2><ol><li>莫奈爷爷为什么总画同一个池塘？</li><li>同一棵树、同一扇窗，早上和傍晚的颜色一样吗？</li></ol></section></div><footer class="story-foot"><span>读完啦，涂一颗星 <span class="stars">☆</span></span><span class="date-line">日期：____ 月 ____ 日</span></footer></article>
+</main>
+<script>
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+</script>
+</body>
+</html>
